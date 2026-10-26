@@ -56,7 +56,7 @@ function Billing({ restaurant }: { restaurant: RestaurantAdminDto }) {
         <EmptyState
           icon={<CalendarClock className="size-8" />}
           title="Billing hasn't started yet"
-          description="Your first month begins the day this listing is approved, and it's free. We'll tell you the due date as soon as you're live."
+          description="Your free trial begins the day this listing is approved. We'll tell you the due date as soon as you're live."
         />
       );
     }
@@ -107,7 +107,7 @@ function BillingScreen({
           hint={subscription.hasCustomRate ? "Your agreed rate" : "Standard rate"}
         />
         <StatTile
-          label={subscription.isTrialing ? "Free month ends" : "Next payment due"}
+          label={subscription.isTrialing ? "Free trial ends" : "Next payment due"}
           value={formatDate(subscription.currentPeriodEnd)}
           icon={<CalendarClock className="size-4" />}
           tone={subscription.daysUntilDue < 0 ? "warm" : "neutral"}
@@ -130,7 +130,7 @@ function BillingScreen({
         <p className="flex items-start gap-3 rounded-[var(--radius-input)] bg-success-soft px-4 py-3 text-sm font-medium text-success">
           <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0" />
           <span>
-            Your first month is on us. Nothing to pay until{" "}
+            Your free trial is on us. Nothing to pay until{" "}
             {formatDate(subscription.currentPeriodEnd)}.
           </span>
         </p>
@@ -171,7 +171,7 @@ function BillingScreen({
               >
                 <div className="flex min-w-0 flex-col gap-0.5">
                   <p className="text-sm font-semibold text-primary">
-                    {invoice.isTrial ? "Free first month" : invoice.invoiceNumber}
+                    {invoice.isTrial ? "Free trial" : invoice.invoiceNumber}
                   </p>
                   <p className="text-xs text-muted">
                     {formatDate(invoice.periodStart)} – {formatDate(invoice.periodEnd)}

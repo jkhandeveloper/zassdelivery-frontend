@@ -476,7 +476,7 @@ function InvoiceRow({ invoice }: { invoice: SubscriptionInvoiceDto }) {
         <div className="flex min-w-0 flex-col gap-0.5">
           <p className="text-sm font-medium text-primary">
             {formatDate(invoice.periodStart)} – {formatDate(invoice.periodEnd)}
-            {invoice.isTrial && <span className="ml-2 text-xs text-muted">free month</span>}
+            {invoice.isTrial && <span className="ml-2 text-xs text-muted">free trial</span>}
           </p>
           <p className="text-xs text-muted">
             {invoice.invoiceNumber}
