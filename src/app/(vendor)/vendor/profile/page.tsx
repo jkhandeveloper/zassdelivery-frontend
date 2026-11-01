@@ -58,6 +58,15 @@ export default function VendorAccountPage() {
       >
         <SignOutRow />
       </Panel>
+
+      <Panel
+        title="Delete account"
+        description="Permanently removes your account and personal details."
+      >
+        <Button variant="outline" asChild>
+          <Link href="/delete-account">Delete my account</Link>
+        </Button>
+      </Panel>
     </div>
   );
 }

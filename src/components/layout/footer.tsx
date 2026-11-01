@@ -18,6 +18,7 @@ const COLUMNS = [
       { href: "/terms", label: "Terms of service" },
       { href: "/privacy", label: "Privacy policy" },
       { href: "/refunds", label: "Refund policy" },
+      { href: "/delete-account", label: "Delete my account" },
     ],
   },
   {

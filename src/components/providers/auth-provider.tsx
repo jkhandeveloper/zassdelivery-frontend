@@ -25,6 +25,8 @@ interface AuthContextValue {
   loginWithOtp: (payload: OtpLoginPayload) => Promise<AuthUser>;
   register: (payload: RegisterPayload) => Promise<AuthUser>;
   logout: (options?: { allDevices?: boolean }) => Promise<void>;
+  /** Drops the local session of an account the server has already deleted. */
+  leaveDeletedAccount: () => void;
   /** Re-reads GET /auth/me — call after anything that can change permissions. */
   refreshUser: () => Promise<AuthUser | null>;
   hasPermission: (code: string) => boolean;
@@ -192,6 +194,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [clearLocalSession, router],
   );
 
+  // Not `logout`: the API has already ended this session, so asking it to sign
+  // out would come back as a 401 and read as a session that merely expired.
+  const leaveDeletedAccount = React.useCallback(() => {
+    clearLocalSession();
+    router.replace("/");
+  }, [clearLocalSession, router]);
+
   const refreshUser = React.useCallback(async () => {
     if (useAuthStore.getState().tokens === null) {
       return null;
@@ -221,10 +230,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       loginWithOtp,
       register,
       logout,
+      leaveDeletedAccount,
       refreshUser,
       hasPermission,
     }),
-    [user, tokens, isReady, login, loginWithOtp, register, logout, refreshUser, hasPermission],
+    [
+      user,
+      tokens,
+      isReady,
+      login,
+      loginWithOtp,
+      register,
+      logout,
+      leaveDeletedAccount,
+      refreshUser,
+      hasPermission,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -8,6 +8,7 @@ import {
   MapPin,
   Package,
   Ticket,
+  Trash2,
   UserRound,
 } from "lucide-react";
 import Link from "next/link";
@@ -25,6 +26,7 @@ const LINKS: readonly { href: string; label: string; icon: ReactNode }[] = [
   { href: "/offers", label: "Offers", icon: <Ticket className="size-4" /> },
   { href: "/notifications", label: "Notifications", icon: <Bell className="size-4" /> },
   { href: "/support", label: "Help & support", icon: <LifeBuoy className="size-4" /> },
+  { href: "/delete-account", label: "Delete account", icon: <Trash2 className="size-4" /> },
 ];
 
 /** The account rail from §5.7 — one nav shared by every screen behind sign-in. */
