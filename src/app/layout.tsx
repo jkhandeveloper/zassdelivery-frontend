@@ -1,20 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
 import { AppProviders } from "@/components/providers";
 
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+// Bundled rather than next/font/google, which fetches from Google during the
+// build and failed on the production server. Both are variable fonts (Latin
+// subset), so one file covers the whole weight range.
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
   variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: "500 800",
   display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
